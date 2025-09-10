@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Owly — Book Explorer</title>
+
+  <!-- Favicon: aggiornata da index.js -->
+  <link rel="icon" href="" type="image/svg+xml" />
+
+  <meta name="theme-color" content="#0b0f1a">
+  <meta name="description" content="Owly: esplora libri per categoria e leggi le descrizioni con Open Library.">
+</head>
+<body>
+  <a class="skip-link" href="#main">Salta al contenuto</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Owly Home">
+        <!-- Logo aggiornato da index.js -->
+        <img id="owly-logo" alt="Logo Owly" width="32" height="32" />
+        <span class="brand-name">Owly</span>
+      </a>
+      <nav class="top-nav" aria-label="Navigazione principale">
+        <a href="#" class="nav-link is-active" aria-current="page">Libri</a>
+        <a href="#" class="nav-link" aria-disabled="true" tabindex="-1">Classi</a>
+        <a href="#" class="nav-link" aria-disabled="true" tabindex="-1">Genitori</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1 class="visually-hidden">Owly — Book Explorer</h1>
+    <p class="subtitle">Cerca libri per categoria (es. <em>fantasy</em>, <em>history</em>, <em>science</em>)</p>
+
+    <div class="searchbar">
+      <input
+        id="subjectInput"
+        type="search"
+        placeholder="Digita una categoria… (es. fantasy)"
+        aria-label="Categoria libri"
+        aria-describedby="hint"
+      >
+      <button id="searchBtn" aria-label="Cerca">Cerca</button>
+    </div>
+    <small id="hint" class="hint">Consiglio: prova “fantasy”, “romance”, “children”, “history”…</small>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Risultati</h2>
+        <div id="results" role="list"></div>
+        <div id="resultsStatus" class="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="card">
+        <h2>Dettagli libro</h2>
+        <div id="details" class="details" aria-live="polite"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <small>© <span id="year"></span> Owly — Fonte dati:
+      <a href="https://openlibrary.org/developers/api" target="_blank" rel="noreferrer">Open Library API</a>
+    </small>
+    <ul class="social" aria-label="Link social">
+      <li>
+        <a class="social-btn" href="#" aria-label="Owly su Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5 3.66 9.14 8.44 9.94v-7.03H7.9v-2.91h2.42V9.41c0-2.4 1.43-3.72 3.62-3.72 1.05 0 2.15.19 2.15.19v2.37h-1.21c-1.19 0-1.56.74-1.56 1.5v1.81h2.65l-.42 2.91h-2.23V22c4.78-.8 8.44-4.94 8.44-9.94z"/>
+          </svg>
+        </a>
+      </li>
+      <li>
+        <a class="social-btn" href="#" aria-label="Owly su Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm5.25-.5a1.25 1.25 0 1 0 1.25 1.25A1.25 1.25 0 0 0 17.25 7z"/>
+          </svg>
+        </a>
+      </li>
+      <li>
+        <a class="social-btn" href="#" aria-label="Owly su LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.94 8.47H3.76V20h3.18zM5.35 3.5A1.84 1.84 0 1 0 7.19 5.34 1.84 1.84 0 0 0 5.35 3.5zM20 20h-3.17v-5.6c0-1.34-.02-3.07-1.87-3.07s-2.16 1.46-2.16 2.97V20H9.63V8.47h3.04v1.57h.04a3.33 3.33 0 0 1 3-1.65c3.21 0 3.8 2.11 3.8 4.87z"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
